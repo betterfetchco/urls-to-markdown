@@ -1,0 +1,15 @@
+{
+  "name": "urls-to-markdown",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Batch-sync any list of URLs into clean, frontmatter-tagged Markdown files using BetterFetch and GitHub Actions.",
+  "scripts": {
+    "start": "node sync.mjs",
+    "sync": "node sync.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
