@@ -15,17 +15,17 @@ Turn any list of URLs into clean, frontmatter-tagged Markdown files committed ri
    - `BETTERFETCH_API_KEY` = `bf_live_...`
 3. **Edit [`urls.txt`](urls.txt) and run:** Paste the URLs you want to sync, then open **Actions → Sync URLs to Markdown → Run workflow**.
 
-GitHub Actions syncs your URLs on demand or on a weekly schedule and commits updated Markdown files to `docs/`.
+GitHub Actions syncs your URLs on demand or on a weekly schedule and commits updated Markdown files to `docs/`. Until the secret is set, the weekly run skips with a notice instead of failing.
 
 ---
 
 ## Local Quickstart
 
-Requires **Node 20+** (no `npm install` needed).
+Requires **Node 24** (the version in [`.nvmrc`](.nvmrc); no `npm install` needed).
 
 ```bash
 # Option A: 1-click browser login (reuses ~/.betterfetch/credentials.json)
-npx -y @betterfetch/mcp login
+npx -y github:betterfetchco/betterfetch-mcp login
 node sync.mjs
 
 # Option B: environment variable or .env file

@@ -14,16 +14,46 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  api-key:
+    name: Check for BETTERFETCH_API_KEY
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      # A scheduled run without the secret (this template, or a fresh copy of it)
+      # skips the sync with a notice instead of failing every week. A manual run
+      # without it fails, so whoever clicked "Run workflow" sees why nothing synced.
+      - name: Check for BETTERFETCH_API_KEY
+        id: check
+        env:
+          HAS_API_KEY: ${{ secrets.BETTERFETCH_API_KEY != '' }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$HAS_API_KEY" = true ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT_NAME" = schedule ]; then
+            echo "::notice title=Sync skipped::BETTERFETCH_API_KEY is not set. Add it under Settings > Secrets and variables > Actions to turn on the weekly sync."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error title=BETTERFETCH_API_KEY is not set::Add it under Settings > Secrets and variables > Actions, then run this workflow again."
+            exit 1
+          fi
+
   sync:
+    needs: api-key
+    if: needs.api-key.outputs.present == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Use Node.js 22
-        uses: actions/setup-node@v4
+      - name: Use Node.js from .nvmrc
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version-file: .nvmrc
+          # Nothing is installed (sync.mjs uses only Node built-ins), so no cache.
+          package-manager-cache: false
 
       - name: Sync URLs to Markdown
         env:
