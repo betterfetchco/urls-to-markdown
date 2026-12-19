@@ -6,10 +6,12 @@
   "description": "Batch-sync any list of URLs into clean, frontmatter-tagged Markdown files using BetterFetch and GitHub Actions.",
   "scripts": {
     "start": "node sync.mjs",
-    "sync": "node sync.mjs"
+    "sync": "node sync.mjs",
+    "verify": "node --import ./test/support/no-network.mjs --test test/*.test.mjs"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24.24.0 <25"
   },
+  "packageManager": "npm@11.21.3",
   "license": "MIT"
 }

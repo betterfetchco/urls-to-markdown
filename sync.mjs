@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * URLs to Markdown sync powered by BetterFetch (zero dependencies, Node 20+).
+ * URLs to Markdown sync powered by BetterFetch (zero dependencies, Node 24).
  *
  * Reads urls.txt, fetches clean Markdown via POST /api/v1/scrape, writes
  * frontmatter-tagged files under docs/<host>/<slug>.md, regenerates docs/INDEX.md,
@@ -256,7 +256,7 @@ export async function main() {
   const apiKey = resolveApiKey();
   if (!apiKey) {
     console.error(
-      "Missing BETTERFETCH_API_KEY. Set it in .env, GitHub Secrets, or run `npx -y @betterfetch/mcp login`."
+      "Missing BETTERFETCH_API_KEY. Set it in .env, GitHub Secrets, or run `npx -y github:betterfetchco/betterfetch-mcp login`."
     );
     process.exitCode = 1;
     return;
