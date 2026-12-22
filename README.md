@@ -72,7 +72,7 @@ status_code: 200
 
 On BetterFetch's **Free plan (1,500 credits/month, concurrency 3)**:
 
-- **350+ pages** synced **every week** = ~1,400 credits/month → **$0/mo**
+- **300 pages** synced **every week** = 1,200 to 1,500 credits/month → **$0/mo**
 - Failed or blocked requests cost **0 credits**
 
 Need more volume? See plans at [betterfetch.co/dashboard?tab=billing](https://betterfetch.co/dashboard?tab=billing).
